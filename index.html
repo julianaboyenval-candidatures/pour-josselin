@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pour Josselin 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:wght@500;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+  <div class="room" aria-hidden="true"></div>
+  <canvas id="bokeh" aria-hidden="true"></canvas>
+
+  <!-- Écran de connexion -->
+  <main class="card" id="login">
+    <h1 id="title">Bienvenue Josselin</h1>
+    <p id="subtitle">Choisis un code secret à 4 chiffres</p>
+    <p class="hint" id="hint">Note-le quelque part, sinon tu risques de l'oublier… je te connais 😏</p>
+
+    <div class="dots" id="dots" aria-live="polite">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <p class="message" id="message" role="status"></p>
+
+    <div class="keypad" id="keypad">
+      <button data-key="1">1</button>
+      <button data-key="2">2</button>
+      <button data-key="3">3</button>
+      <button data-key="4">4</button>
+      <button data-key="5">5</button>
+      <button data-key="6">6</button>
+      <button data-key="7">7</button>
+      <button data-key="8">8</button>
+      <button data-key="9">9</button>
+      <span></span>
+      <button data-key="0">0</button>
+      <button data-key="back" class="key-back" aria-label="Effacer">⌫</button>
+    </div>
+  </main>
+
+  <!-- Calendrier -->
+  <main class="scene hidden" id="calendar">
+    <header class="brand">
+      <p class="brand-name">Pour Josselin</p>
+      <h1 class="headline">Une petite surprise<br>chaque jour</h1>
+      <p class="welcome" id="welcome"></p>
+    </header>
+
+    <div class="calendar-wrap">
+      <svg class="garland garland-top" id="garland-top" viewBox="0 0 400 110" aria-hidden="true"></svg>
+      <div class="box">
+        <div class="doors" id="doors"></div>
+      </div>
+      <svg class="garland garland-bottom" id="garland-bottom" viewBox="0 0 400 80" aria-hidden="true"></svg>
+    </div>
+
+    <button class="link" id="logout">Se déconnecter</button>
+
+    <!-- Boîte aux lettres du Père Noël -->
+    <button class="santa" id="santa" aria-label="Boîte aux lettres du Père Noël">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="35" r="13" fill="#f6d2b8"/>
+        <path d="M17 36 Q18 57 32 59 Q46 57 47 36 Q40 45 32 45 Q24 45 17 36 Z" fill="#fbf4e6"/>
+        <ellipse cx="27" cy="42" rx="6" ry="3" fill="#ffffff"/>
+        <ellipse cx="37" cy="42" rx="6" ry="3" fill="#ffffff"/>
+        <circle cx="27.5" cy="33" r="1.6" fill="#4a1a20"/>
+        <circle cx="36.5" cy="33" r="1.6" fill="#4a1a20"/>
+        <circle cx="32" cy="38" r="2.3" fill="#e8907a"/>
+        <path d="M18 27 Q23 7 43 10 Q52 13 55 24 Q49 18 43 18 Q46 22 46 27 Z" fill="#c8161f"/>
+        <rect x="16" y="24" width="32" height="7" rx="3.5" fill="#fbf4e6"/>
+        <circle cx="55" cy="25" r="4.2" fill="#fbf4e6"/>
+      </svg>
+      <span class="santa-badge" aria-hidden="true">✉</span>
+    </button>
+  </main>
+
+  <!-- Contenu d'une case -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <p class="modal-kicker">Case n°<span id="modal-day"></span></p>
+      <div id="modal-content"></div>
+      <div class="react hidden" id="react">
+        <label for="react-text">Un petit mot sur cette case ?</label>
+        <textarea id="react-text" rows="2" maxlength="1000" placeholder="Si tu veux…"></textarea>
+        <div class="react-buttons">
+          <button type="button" class="btn btn-outline" data-choice="message">💬 Je lui envoie un message directement</button>
+          <button type="button" class="btn btn-outline" data-choice="coeur">J'envoie un ❤️</button>
+          <button type="button" class="btn" data-choice="fermer">Je ferme la case</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lettre au Père Noël -->
+  <div class="modal hidden" id="mailbox" role="dialog" aria-modal="true" aria-labelledby="mailbox-title">
+    <div class="modal-card">
+      <p class="modal-kicker">Boîte aux lettres</p>
+      <h2 id="mailbox-title">Écris au Père Noël</h2>
+      <div class="prose">
+        <p>Écris tout ce que tu penses, quand tu veux, autant de fois que tu veux. Le Père Noël garde tout bien au chaud et transmettra le 24 au soir…</p>
+      </div>
+      <form class="answer" id="mailbox-form">
+        <textarea id="mailbox-text" rows="6" maxlength="3000" required placeholder="Cher Père Noël…"></textarea>
+        <button class="btn btn-outline" type="submit">Poster ma lettre</button>
+      </form>
+      <p class="mailbox-count" id="mailbox-count"></p>
+      <button class="btn" id="mailbox-close">Fermer</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js?v=24"></script>
+  <script src="app.js?v=24"></script>
+</body>
+</html>
